@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/sw/bash/bin/sh
 #
 #  xfce4
 #
@@ -199,34 +199,6 @@ else
   BASEDIR="$XDG_CONFIG_HOME/xfce4"
 fi
 
-if test "x$XDG_DATA_DIRS" = "x"
-then
-  if test "x@_datadir_@" = "x/usr/local/share" -o "x@_datadir_@" = "x/usr/share"; then
-    XDG_DATA_DIRS="/usr/local/share:/usr/share"
-  else
-    XDG_DATA_DIRS="@_datadir_@:/usr/local/share:/usr/share"
-  fi
-# If $XDG_DATA_DIRS is pre-defined, but does not end with @_datadir_@, append it
-elif test "${XDG_DATA_DIRS##*:}" != "@_datadir_@"
-then
-  XDG_DATA_DIRS="$XDG_DATA_DIRS:@_datadir_@"
-fi
-export XDG_DATA_DIRS
-
-if test "x$XDG_CONFIG_DIRS" = "x"
-then
-  if test "x@_sysconfdir_@" = "x/etc"; then
-    XDG_CONFIG_DIRS="/etc/xdg"
-  else
-    XDG_CONFIG_DIRS="/etc/xdg:@_sysconfdir_@/xdg"
-  fi
-# If $XDG_CONFIG_DIRS is pre-defined, but does not end with @_sysconfdir_@/xdg, append it
-elif test "${XDG_CONFIG_DIRS##*:}" != "@_sysconfdir_@/xdg"
-then
-  XDG_CONFIG_DIRS="$XDG_CONFIG_DIRS:@_sysconfdir_@/xdg"
-fi
-export XDG_CONFIG_DIRS
-
 if test "x$XFCE4_SESSION_COMPOSITOR" = "x"
 then
   if test "x$DISPLAY" = "x"
@@ -239,10 +211,10 @@ then
     fi
   else
     echo "$0: X server already running on display $DISPLAY"
-    prog=/bin/sh
+    prog=/sw/bash/bin/sh
   fi
 else
-  prog=/bin/sh
+  prog=/sw/bash/bin/sh
 fi
 
 if [ -f "$HOME/.xserverrc" ]; then

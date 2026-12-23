@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/sw/bash/bin/sh
 
 # fix broken $UID on some system...
 if test "x$UID" = "x"; then
