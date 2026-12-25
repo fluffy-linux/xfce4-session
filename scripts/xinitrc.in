@@ -57,8 +57,11 @@ then
   # For now, start with an empty list
   XRESOURCES=""
 
-  # Has to go prior to merging Xft.xrdb, as its the "Defaults" file
-  test -r "@_sysconfdir_@/xdg/xfce4/Xft.xrdb" && XRESOURCES="$XRESOURCES @_sysconfdir_@/xdg/xfce4/Xft.xrdb"
+  # Has to go prior to merging Xft.xrdb, as its the "Defaults" file: every
+  # package's, then the administrator's, as the last value counts
+  for file in /sw/*/etc/xdg/xfce4/Xft.xrdb /etc/xdg/xfce4/Xft.xrdb; do
+    test -r "$file" && XRESOURCES="$XRESOURCES $file"
+  done
   test -r $HOME/.Xdefaults && XRESOURCES="$XRESOURCES $HOME/.Xdefaults"
 
   BASEDIR=$XDG_CONFIG_HOME/xfce4

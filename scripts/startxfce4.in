@@ -234,6 +234,8 @@ elif [ -f $HOME/.xfce4/xinitrc ]; then
   mkdir -p $BASEDIR
   cp $HOME/.xfce4/xinitrc $BASEDIR/
   exec $prog $BASEDIR/xinitrc $CLIENTRC $SERVERRC
+elif [ -f /etc/xdg/xfce4/xinitrc ]; then
+  exec $prog /etc/xdg/xfce4/xinitrc $CLIENTRC $SERVERRC
 else
   exec $prog @_sysconfdir_@/xdg/xfce4/xinitrc $CLIENTRC $SERVERRC
 fi
